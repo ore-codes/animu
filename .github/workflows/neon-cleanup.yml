@@ -1,0 +1,63 @@
+name: Neon preview cleanup
+
+# The Vercel Neon integration makes a database branch named preview/<git branch> for every
+# preview deployment and only removes it when that deployment is deleted, which never happens.
+# The free plan stops at 10 branches, and then every preview deployment fails.
+#
+# This deletes every preview/* branch whose git branch has no open pull request. It runs when a
+# pull request closes and once a day. The daily run is what catches Dependabot pull requests:
+# they are merged with GITHUB_TOKEN, and GitHub starts no workflows for events caused by that token.
+#
+# Needs the NEON_PROJECT_ID repository variable and the NEON_API_KEY repository secret.
+on:
+  pull_request:
+    types: [closed]
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  pull-requests: read
+
+concurrency:
+  group: neon-preview-cleanup
+
+jobs:
+  cleanup:
+    # Workflows started by Dependabot, and pull requests from forks, get no repository secrets.
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete preview branches with no open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "$NEON_API_KEY" ] || [ -z "$NEON_PROJECT_ID" ]; then
+            echo "::warning::NEON_API_KEY or NEON_PROJECT_ID is not set, so no branches were cleaned up"
+            exit 0
+          fi
+          api="https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID/branches"
+
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json headRefName > open.json
+          curl -fsS -H "Authorization: Bearer $NEON_API_KEY" -H "Accept: application/json" \
+            "$api?search=preview%2F&limit=100" > branches.json
+
+          jq -r --slurpfile open open.json '
+            ($open[0] | map("preview/" + .headRefName)) as $keep
+            | .branches[]
+            | select(.name | startswith("preview/"))
+            | select((.default or .primary or .protected) | not)
+            | select(.name as $n | any($keep[]; . == $n) | not)
+            | [.id, .name] | @tsv' branches.json > stale.tsv
+
+          if [ ! -s stale.tsv ]; then
+            echo "No stale preview branches."
+            exit 0
+          fi
+          while IFS=$'\t' read -r id name; do
+            echo "Deleting $name ($id)"
+            curl -fsS -X DELETE -H "Authorization: Bearer $NEON_API_KEY" "$api/$id" > /dev/null
+          done < stale.tsv
