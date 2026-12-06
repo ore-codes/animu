@@ -141,7 +141,14 @@ textarea.input { min-height: 100px; padding: 16px; resize: vertical; line-height
 /* Prepare */
 .narrow { max-width: 800px; margin: 0 auto; padding: 64px var(--gutter); }
 .narrow h1 { margin: 0; font-size: clamp(36px, 6vw, 64px); line-height: 1.08; }
-.mark { background: var(--kinari); padding: 0 8px; }
+.mark {
+  /* Inline backgrounds fill the font's full content box (~1.3em), which is taller than tight
+     display line-heights and bleeds over the line above. Paint only a band inside the line. */
+  background: linear-gradient(to bottom, transparent 14%, var(--kinari) 14%, var(--kinari) 90%, transparent 90%);
+  padding: 0 8px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .steps { list-style: none; margin: 40px 0 0; padding: 30px; display: flex; flex-direction: column; gap: 24px; }
 .step { display: flex; align-items: flex-start; gap: 16px; }
 .step-no { flex: none; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--sumi); border-radius: 50%; color: var(--page); font-size: 15px; font-weight: 700; background: #6f665b; }
