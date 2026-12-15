@@ -65,7 +65,7 @@ await attempt('find answers with AI ranking', async () => {
     body: JSON.stringify({ tvmazeId: HUNTER_X_HUNTER, query: `Gon fights Hisoka at Heavens Arena, checked ${day}` }),
   });
   const best = body?.matches?.[0];
-  const ok = status === 200 && body?.mode === 'ai' && Boolean(best?.reason) && Boolean(best?.confidence);
+  const ok = status === 200 && body?.mode === 'ai' && Boolean(best?.confidence);
   const why = body?.notice ? `, notice ${body.notice}` : '';
   return { ok, detail: `status ${status}, mode ${body?.mode}${why}` };
 });

@@ -26,6 +26,7 @@ export function ResultView({ tvmazeId, query }: { tvmazeId: number; query: strin
   const [skipped, setSkipped] = useState(0);
   const [recapOpen, setRecapOpen] = useState(false);
   const [reveal, setReveal] = useState(false);
+  const [peeked, setPeeked] = useState<number[]>([]);
   const [upcoming, setUpcoming] = useState<Upcoming[]>([]);
 
   useEffect(() => {
@@ -33,6 +34,7 @@ export function ResultView({ tvmazeId, query }: { tvmazeId: number; query: strin
     setLoad({ phase: 'loading' });
     setSkipped(0);
     setReveal(false);
+    setPeeked([]);
     Promise.all([api.status(tvmazeId), api.find(tvmazeId, query)])
       .then(([show, result]) => live && setLoad({ phase: 'ready', title: show.title, year: show.year, result }))
       .catch((e: ApiError) => {
@@ -189,8 +191,9 @@ export function ResultView({ tvmazeId, query }: { tvmazeId: number; query: strin
                 <div className="dashed reason">
                   <b className="note">{best.reason ? 'Why we think so' : 'Is this the one?'}</b>
                   <p>
-                    {best.reason ??
-                      'We matched what you wrote to this episode’s description. If it doesn’t ring a bell, try “Not this one”.'}
+                    {best.reason
+                      ? `This part fits what you wrote: “${best.reason}”`
+                      : 'We matched what you wrote to this episode’s description. If it doesn’t ring a bell, try “Not this one”.'}
                   </p>
                 </div>
 
@@ -229,20 +232,35 @@ export function ResultView({ tvmazeId, query }: { tvmazeId: number; query: strin
               {matches.length > 1 && (
                 <section className="others" aria-labelledby="others-title">
                   <h2 id="others-title">Could also be</h2>
-                  {matches.map((m, i) =>
-                    i === skipped ? null : (
+                  {matches.map((m, i) => {
+                    if (i === skipped) return null;
+                    // A later episode could spoil someone whose spot is the match above, so it needs a click.
+                    const hidden = m.order > best.order && !peeked.includes(m.order);
+                    return (
                       <div key={m.order} className="panel other">
                         <div className="no display">第{m.order}話</div>
                         <div className="txt">
-                          <b>{m.title}</b>
-                          <span>{m.reason ?? m.synopsis.slice(0, 120) + (m.synopsis.length > 120 ? '…' : '')}</span>
+                          <b>{hidden ? 'A later episode' : m.title}</b>
+                          <span>
+                            {hidden
+                              ? 'Hidden in case you haven’t seen it yet.'
+                              : m.reason
+                                ? `“${m.reason}”`
+                                : m.synopsis.slice(0, 120) + (m.synopsis.length > 120 ? '…' : '')}
+                          </span>
                         </div>
-                        <button className="btn btn-small" onClick={() => setSkipped(i)}>
-                          Use this one
-                        </button>
+                        {hidden ? (
+                          <button className="btn btn-small" aria-label={`Show details of episode ${m.order}`} onClick={() => setPeeked((p) => [...p, m.order])}>
+                            Show details
+                          </button>
+                        ) : (
+                          <button className="btn btn-small" onClick={() => setSkipped(i)}>
+                            Use this one
+                          </button>
+                        )}
                       </div>
-                    ),
-                  )}
+                    );
+                  })}
                 </section>
               )}
             </>

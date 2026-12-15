@@ -16,6 +16,7 @@ export type Candidate = { order: number; title: string; synopsis: string; kind: 
  */
 export type Confidence = 'high' | 'medium' | 'low';
 
+/** `reason` is a quote from the episode's own synopsis, missing when the model gave none that checks out. */
 export type Match = Candidate & { confidence?: Confidence; reason?: string };
 
 export type FindResult = {
@@ -27,6 +28,9 @@ export type FindResult = {
   notice?: 'ai_budget' | 'ai_error';
 };
 
+/** Part of the cache key. Raise it when results change shape or meaning, so old cached ones are not served. */
+const RESULT_VERSION = 2;
+
 const normalise = (q: string) => q.trim().replace(/\s+/g, ' ').toLowerCase();
 
 export async function findEpisodes(franchiseId: number, query: string, title: string): Promise<FindResult> {
@@ -34,7 +38,7 @@ export async function findEpisodes(franchiseId: number, query: string, title: st
   const embedder = await getEmbedder();
   const wantAi = aiEnabled();
   const cacheMode = wantAi ? 'ai' : 'basic';
-  const hash = createHash('sha256').update(`${embedder.id}|${normalise(query)}`).digest('hex');
+  const hash = createHash('sha256').update(`${RESULT_VERSION}|${embedder.id}|${normalise(query)}`).digest('hex');
 
   const [cached] = await db<{ result: FindResult }[]>`
     select result from query_cache where franchise_id = ${franchiseId} and query_hash = ${hash} and mode = ${cacheMode}`;
