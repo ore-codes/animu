@@ -4,18 +4,18 @@ Find the episode you left off at. Pick a show, describe a scene you half remembe
 
 **Live at [animu.net](https://animu.net)**
 
-- Describe a half-remembered scene and get up to 3 matching episodes, each with a confidence and a one-line reason.
+- Describe a half-remembered scene and get up to 3 matching episodes, each with a confidence and the line of its synopsis that fits.
 - Bookmark your place. It is saved in your browser, with no account.
 - See every episode of the show in one strip, with what you have watched and your bookmark marked.
 - Read short "previously on" recaps of the episodes before your bookmark.
-- Nothing past your match is shown: upcoming episodes appear as numbers only, never titles or plot.
+- Nothing past your match is shown: upcoming episodes and later alternatives appear as numbers only, unless you ask for more.
 
 Popular shows are ready instantly. Any other anime is read on demand and takes about a minute the first time. The designs are in `docs/DESIGN.md`.
 
 ## How it works
 
 - `ingest` reads a show's episodes once from TVmaze and Kitsu, keeps the source with more usable synopses, embeds each episode, and stores everything in Postgres with pgvector.
-- `find` embeds the description and returns the closest episodes. With AI configured, a re-rank step orders them and adds a reason and a confidence.
+- `find` embeds the description and returns the closest episodes. With AI configured, a re-rank step orders them and adds a confidence and a quote from the synopsis. Quotes are checked against the synopsis, so the model cannot add spoilers of its own.
 - `recap` returns "previously on" for the episodes before a position, each written only from that episode's own synopsis.
 - Nothing at request time calls TVmaze or Kitsu except show search.
 

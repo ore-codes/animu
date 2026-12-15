@@ -6,7 +6,7 @@ vi.mock('../src/server/ai', () => ({ generateJson: vi.fn() }));
 import { generateJson } from '../src/server/ai';
 import { rerank } from '../src/server/search/rerank';
 
-const candidates = [10, 11, 12].map((order) => ({ order, title: `T${order}`, synopsis: 's', kind: 'episode', score: 0.7 }));
+const candidates = [10, 11, 12].map((order) => ({ order, title: `T${order}`, synopsis: 'Gon asks Biscuit to teach them. They begin their hard training.', kind: 'episode', score: 0.7 }));
 
 describe('rerank', () => {
   beforeEach(() => vi.mocked(generateJson).mockReset());
@@ -14,10 +14,10 @@ describe('rerank', () => {
   it('keeps only real candidates, once each, in model order', async () => {
     vi.mocked(generateJson).mockResolvedValue({
       ranked: [
-        { order: 11, confidence: 'high', reason: 'fits' },
-        { order: 999, confidence: 'high', reason: 'invented episode' },
-        { order: 11, confidence: 'low', reason: 'duplicate' },
-        { order: 10, confidence: 'medium', reason: 'also fits' },
+        { order: 11, confidence: 'high', quote: 'They begin their hard training.' },
+        { order: 999, confidence: 'high', quote: 'x' },
+        { order: 11, confidence: 'low', quote: 'x' },
+        { order: 10, confidence: 'medium', quote: 'x' },
       ],
     });
     const out = await rerank('Show', 'query', candidates);
@@ -25,13 +25,23 @@ describe('rerank', () => {
   });
 
   it('downgrades an unknown confidence value to low', async () => {
-    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence: 'certain', reason: 'x' }] });
+    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence: 'certain', quote: 'x' }] });
     expect((await rerank('Show', 'q', candidates))[0].confidence).toBe('low');
   });
 
-  it('truncates long reasons', async () => {
-    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence: 'high', reason: 'x'.repeat(1000) }] });
-    expect((await rerank('Show', 'q', candidates))[0].reason).toHaveLength(240);
+  const reasonFor = async (quote: unknown) => {
+    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence: 'high', quote }] });
+    return (await rerank('Show', 'q', candidates))[0].reason;
+  };
+
+  it('keeps a quote from the synopsis, ignoring case, spacing and wrapping quote marks', async () => {
+    expect(await reasonFor('“they begin  their hard training.”')).toBe('they begin  their hard training.');
+  });
+
+  it('drops text that is not in the synopsis, so the model cannot add spoilers', async () => {
+    expect(await reasonFor('Biscuit, whose true form is massive.')).toBeUndefined();
+    expect(await reasonFor('They begin their hard training. Her true form is massive.')).toBeUndefined();
+    expect(await reasonFor(undefined)).toBeUndefined();
   });
 
   it('returns nothing when the model returns nothing', async () => {

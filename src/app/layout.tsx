@@ -7,9 +7,16 @@ const display = Shippori_Mincho_B1({ weight: ['500', '700', '800'], subsets: ['l
 const body = Zen_Kaku_Gothic_New({ weight: ['400', '500', '700'], subsets: ['latin'], variable: '--font-body', display: 'swap' });
 const note = Klee_One({ weight: ['400', '600'], subsets: ['latin'], variable: '--font-note', display: 'swap' });
 
+const shareTitle = 'Where did you leave off?';
+const shareDescription = 'Describe an anime scene you half remember and Animu finds the episode, with no spoilers past it.';
+
+// Shared result links use this same preview on purpose: naming the episode there could spoil it.
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.animu.net'),
   title: 'Animu: find the episode you left off at',
   description: 'Describe a scene you half remember and Animu names the episode, with no spoilers past it.',
+  openGraph: { type: 'website', siteName: 'Animu', title: shareTitle, description: shareDescription },
+  twitter: { card: 'summary_large_image', title: shareTitle, description: shareDescription },
 };
 
 export const viewport: Viewport = { themeColor: '#F6EFE0' };
