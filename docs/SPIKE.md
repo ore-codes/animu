@@ -1,6 +1,6 @@
 # Spike results: data quality and search
 
-Branch `spike/data-quality`. Scripts live in `spike/`. Run in order: `ingest.mjs`, `search.mjs`.
+Scripts live in `spike/`. Run in order: `ingest.mjs`, `search.mjs`.
 
 ## Data
 Usable synopsis (60+ characters) per show, best source chosen per show:
