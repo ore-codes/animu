@@ -1,8 +1,11 @@
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { Bookmarks } from '@/components/Bookmarks';
 import { Finder } from '@/components/Finder';
 import { Footer, Header } from '@/components/Logo';
 import { HeroRibbon } from '@/components/HeroRibbon';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const STEPS = [
   { tone: 'var(--kinari)', no: 'その1', ink: '#8a3a12', title: 'Describe it loosely', text: 'A character, a fight, a feeling. Half a sentence is enough.' },

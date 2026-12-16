@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/Logo';
 import { PrepareView } from '@/components/PrepareView';
 
-export const metadata = { title: 'Preparing a show | Animu' };
+export const metadata = { title: 'Preparing a show | Animu', robots: { index: false } };
 
 export default async function PreparePage({
   params,
