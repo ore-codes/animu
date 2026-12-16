@@ -10,7 +10,7 @@ Find the episode you left off at. Pick a show, describe a scene you half remembe
 - Read short "previously on" recaps of the episodes before your bookmark.
 - Nothing past your match is shown: upcoming episodes and later alternatives appear as numbers only, unless you ask for more.
 
-Popular shows are ready instantly. Any other anime is read on demand and takes about a minute the first time. The designs are in `docs/DESIGN.md`.
+Popular shows are ready instantly. Any other anime is read on demand and takes about a minute the first time.
 
 ## How it works
 
