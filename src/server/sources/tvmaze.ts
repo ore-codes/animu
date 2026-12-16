@@ -46,11 +46,14 @@ export async function getAnime(id: number): Promise<ShowHit | null> {
   return { tvmazeId: show.id, title: show.name, year: yearOf(show.premiered) };
 }
 
+/** Sorts after every real date. An announced episode has no date yet, and placing it first would shift every number by one. */
+const UNDATED = '9999';
+
 /** Regular episodes in airing order, numbered 1..n across all seasons. */
 export async function getEpisodes(id: number): Promise<RawEpisode[]> {
   const eps = await getJson<TvmazeEpisode[]>(`${BASE}/shows/${id}/episodes`);
   return eps
     .filter((e) => e.type === 'regular')
-    .sort((a, b) => (a.airstamp ?? '').localeCompare(b.airstamp ?? '') || a.season - b.season || (a.number ?? 0) - (b.number ?? 0))
+    .sort((a, b) => (a.airstamp || UNDATED).localeCompare(b.airstamp || UNDATED) || a.season - b.season || (a.number ?? 0) - (b.number ?? 0))
     .map((e, i) => ({ order: i + 1, title: e.name, synopsis: stripHtml(e.summary) }));
 }

@@ -76,6 +76,8 @@ export async function ingestFranchise(franchiseId: number): Promise<void> {
     await progress('saving', 95);
     await db.begin(async (tx) => {
       await tx`delete from episode where franchise_id = ${franchiseId}`;
+      // Saved answers hold episode numbers and text from before this refresh.
+      await tx`delete from query_cache where franchise_id = ${franchiseId}`;
       for (let i = 0; i < episodes.length; i += 200) {
         const rows = episodes.slice(i, i + 200).map((e, j) => ({
           franchise_id: franchiseId,
