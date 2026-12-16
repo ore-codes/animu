@@ -12,7 +12,8 @@ function statusChip(s: ShowHit) {
   return <span className="chip chip-kinari">Needs about a minute</span>;
 }
 
-export function Finder() {
+/** With `show`, the finder starts with that show already picked. */
+export function Finder({ show }: { show?: ShowHit }) {
   const router = useRouter();
   const params = useSearchParams();
   const ids = { show: useId(), memory: useId(), err: useId() };
@@ -21,7 +22,7 @@ export function Finder() {
   const [hits, setHits] = useState<ShowHit[] | null>(null);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState(false);
-  const [picked, setPicked] = useState<ShowHit | null>(null);
+  const [picked, setPicked] = useState<ShowHit | null>(show ?? null);
   const [memory, setMemory] = useState('');
   const [error, setError] = useState<string | null>(null);
   const memoryRef = useRef<HTMLTextAreaElement>(null);
@@ -149,7 +150,7 @@ export function Finder() {
             className="input"
             rows={3}
             maxLength={300}
-            placeholder="Killua meets a woman who looks like a doll and she starts training them…"
+            placeholder={show ? 'A character, a fight, a feeling. Half a sentence is enough.' : 'Killua meets a woman who looks like a doll and she starts training them…'}
             value={memory}
             onChange={(e) => setMemory(e.target.value)}
           />

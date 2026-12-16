@@ -22,6 +22,7 @@ export function Header({ action }: { action?: string }) {
         </Link>
       ) : (
         <nav className="site-nav" aria-label="Main">
+          <Link href="/shows">Shows</Link>
           <Link href="/#bookmarks">My bookmarks</Link>
           <Link href="/#how">How it works</Link>
         </nav>

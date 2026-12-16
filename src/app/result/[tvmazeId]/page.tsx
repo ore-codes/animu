@@ -2,7 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import { Header } from '@/components/Logo';
 import { ResultView } from '@/components/ResultView';
 
-export const metadata = { title: 'Your episode | Animu' };
+export const metadata = { title: 'Your episode | Animu', robots: { index: false } };
 
 export default async function ResultPage({
   params,
