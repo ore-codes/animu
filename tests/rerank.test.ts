@@ -49,6 +49,13 @@ describe('rerank', () => {
     expect(await rerank('Show', 'q', candidates)).toEqual([{ order: 10, confidence: 'low', reason: undefined }]);
   });
 
+  it('shows the model the end of a long synopsis', async () => {
+    vi.mocked(generateJson).mockResolvedValue({ ranked: [] });
+    const ending = 'A poison turns him into a child.';
+    await rerank('Show', 'q', [{ ...candidates[0], synopsis: `${'He solves a case. '.repeat(60)}${ending}` }]);
+    expect(vi.mocked(generateJson).mock.calls[0][1]).toContain(ending);
+  });
+
   it('returns nothing when the model returns nothing', async () => {
     vi.mocked(generateJson).mockResolvedValue({} as never);
     expect(await rerank('Show', 'q', candidates)).toEqual([]);

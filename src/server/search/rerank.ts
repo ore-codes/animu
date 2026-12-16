@@ -27,6 +27,9 @@ const SYSTEM =
 
 const MAX_QUOTE = 240;
 
+/** Long synopses often put the memorable scene last, so cut only the rare extreme ones. */
+const MAX_SYNOPSIS = 2000;
+
 const comparable = (s: string) => s.normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
 
 /**
@@ -41,7 +44,7 @@ function verifiedQuote(quote: unknown, synopsis: string): string | undefined {
 
 export async function rerank(show: string, query: string, candidates: Candidate[]): Promise<{ order: number; confidence: 'high' | 'medium' | 'low'; reason?: string }[]> {
   const list = candidates
-    .map((c) => `Episode ${c.order}: ${c.title}\n${c.synopsis.slice(0, 500)}`)
+    .map((c) => `Episode ${c.order}: ${c.title}\n${c.synopsis.slice(0, MAX_SYNOPSIS)}`)
     .join('\n\n');
   const out = await generateJson<{ ranked: { order: number; confidence: string; quote: string }[] }>(
     SYSTEM,
