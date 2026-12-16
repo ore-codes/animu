@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { FindResult } from '@/server/search/find';
+import { countBookmark } from '@/lib/analytics';
 import { api, ApiError, type Upcoming } from '@/lib/api';
 import { useBookmarks } from '@/lib/bookmarks';
 import { EpisodeMap } from './EpisodeMap';
@@ -204,7 +205,13 @@ export function ResultView({ tvmazeId, query }: { tvmazeId: number; query: strin
                       <Link href="/#bookmarks">See my bookmarks</Link>
                     </span>
                   ) : (
-                    <button className="btn btn-primary" onClick={() => save({ tvmazeId, title, order: best.order })}>
+                    <button
+                      className="btn btn-primary"
+                      onClick={() => {
+                        save({ tvmazeId, title, order: best.order });
+                        countBookmark(tvmazeId);
+                      }}
+                    >
                       <BookmarkIcon size={16} fill="var(--page)" />
                       Bookmark this spot
                     </button>

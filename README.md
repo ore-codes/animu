@@ -8,6 +8,7 @@ Find the episode you left off at. Pick a show, describe a scene you half remembe
 - Bookmark your place. It is saved in your browser, with no account.
 - See every episode of the show in one strip, with what you have watched and your bookmark marked.
 - Read short "previously on" recaps of the episodes before your bookmark.
+- Visits are counted with Vercel Web Analytics, without cookies. What you type is never included.
 - Nothing past your match is shown: upcoming episodes and later alternatives appear as numbers only, unless you ask for more.
 
 Popular shows are ready instantly. Any other anime is read on demand and takes about a minute the first time. Every ready show has its own page, listed at `/shows` and in the sitemap.

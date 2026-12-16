@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
+    "@vercel/analytics": "^2.0.1",
     "next": "^16.5.1",
     "postgres": "^4.3.0",
     "react": "^19.2.0",

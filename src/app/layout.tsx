@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Klee_One, Shippori_Mincho_B1, Zen_Kaku_Gothic_New } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { VisitorStats } from '@/components/VisitorStats';
 import './globals.css';
 
 const display = Shippori_Mincho_B1({ weight: ['500', '700', '800'], subsets: ['latin'], variable: '--font-display', display: 'swap' });
@@ -24,7 +25,10 @@ export const viewport: Viewport = { themeColor: '#F6EFE0' };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${note.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <VisitorStats />
+      </body>
     </html>
   );
 }
