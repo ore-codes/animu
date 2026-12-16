@@ -14,23 +14,34 @@ describe('rerank', () => {
   it('keeps only real candidates, once each, in model order', async () => {
     vi.mocked(generateJson).mockResolvedValue({
       ranked: [
-        { order: 11, confidence: 'high', quote: 'They begin their hard training.' },
-        { order: 999, confidence: 'high', quote: 'x' },
-        { order: 11, confidence: 'low', quote: 'x' },
-        { order: 10, confidence: 'medium', quote: 'x' },
+        { order: 11, confidence: 'high', covers: 'all', alsoFits: [], quote: 'They begin their hard training.' },
+        { order: 999, confidence: 'high', covers: 'all', alsoFits: [], quote: 'x' },
+        { order: 11, confidence: 'low', covers: 'none', alsoFits: [], quote: 'x' },
+        { order: 10, confidence: 'medium', covers: 'part', alsoFits: [], quote: 'x' },
       ],
     });
     const out = await rerank('Show', 'query', candidates);
     expect(out.map((r) => r.order)).toEqual([11, 10]);
   });
 
-  it('downgrades an unknown confidence value to low', async () => {
-    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence: 'certain', quote: 'x' }] });
-    expect((await rerank('Show', 'q', candidates))[0].confidence).toBe('low');
+  it.each([
+    ['high', 'all', [], 'high'],
+    ['high', 'all', [11], 'medium'],
+    ['high', 'all', [10, 999], 'high'], // itself and an episode that is not a candidate are no rivals
+    ['high', 'all', undefined, 'high'],
+    ['high', 'part', [], 'medium'],
+    ['high', 'none', [], 'low'],
+    ['high', 'unknown', [], 'low'],
+    ['medium', 'all', [], 'medium'],
+    ['low', 'all', [], 'low'],
+    ['certain', 'all', [], 'low'],
+  ])('rated %s, covering %s, with rivals %j gives %s confidence', async (confidence, covers, alsoFits, expected) => {
+    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence, covers, alsoFits, quote: 'x' }] });
+    expect((await rerank('Show', 'q', candidates))[0].confidence).toBe(expected);
   });
 
   const reasonFor = async (quote: unknown) => {
-    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence: 'high', quote }] });
+    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence: 'high', covers: 'all', alsoFits: [], quote }] });
     return (await rerank('Show', 'q', candidates))[0].reason;
   };
 
@@ -45,7 +56,7 @@ describe('rerank', () => {
   });
 
   it('keeps an episode whose quote was left empty', async () => {
-    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence: 'low', quote: '' }] });
+    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence: 'low', covers: 'none', alsoFits: [], quote: '' }] });
     expect(await rerank('Show', 'q', candidates)).toEqual([{ order: 10, confidence: 'low', reason: undefined }]);
   });
 
