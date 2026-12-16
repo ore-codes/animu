@@ -11,7 +11,7 @@ export const RESULTS = 3;
 export type Candidate = { order: number; title: string; synopsis: string; kind: string; score: number };
 
 /**
- * `confidence` is only set when the AI re-rank ran and is the model's own judgement.
+ * `confidence` is only set when the AI re-rank ran, and is the model's own rating, lowered when the episode covers only part of the description or others fit too.
  * The raw similarity score does not predict correctness (see `npm run calibrate`), so basic mode reports none.
  */
 export type Confidence = 'high' | 'medium' | 'low';
@@ -29,7 +29,7 @@ export type FindResult = {
 };
 
 /** Part of the cache key. Raise it when results change shape or meaning, so old cached ones are not served. */
-const RESULT_VERSION = 4;
+const RESULT_VERSION = 5;
 
 const normalise = (q: string) => q.trim().replace(/\s+/g, ' ').toLowerCase();
 
