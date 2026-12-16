@@ -44,6 +44,11 @@ describe('rerank', () => {
     expect(await reasonFor(undefined)).toBeUndefined();
   });
 
+  it('keeps an episode whose quote was left empty', async () => {
+    vi.mocked(generateJson).mockResolvedValue({ ranked: [{ order: 10, confidence: 'low', quote: '' }] });
+    expect(await rerank('Show', 'q', candidates)).toEqual([{ order: 10, confidence: 'low', reason: undefined }]);
+  });
+
   it('returns nothing when the model returns nothing', async () => {
     vi.mocked(generateJson).mockResolvedValue({} as never);
     expect(await rerank('Show', 'q', candidates)).toEqual([]);

@@ -29,7 +29,7 @@ export type FindResult = {
 };
 
 /** Part of the cache key. Raise it when results change shape or meaning, so old cached ones are not served. */
-const RESULT_VERSION = 2;
+const RESULT_VERSION = 3;
 
 const normalise = (q: string) => q.trim().replace(/\s+/g, ' ').toLowerCase();
 
