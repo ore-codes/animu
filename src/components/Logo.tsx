@@ -47,7 +47,12 @@ export function Header({ action }: { action?: string }) {
 export function Footer() {
   return (
     <footer className="site-footer">
-      <span>Animu is open source. Episode data from TVmaze and Kitsu.</span>
+      <span>
+        <Link href="/forgot-what-episode">Forgot what episode you were on?</Link>
+      </span>
+      <span>
+        Animu is open source. Episode data from <a href="https://www.tvmaze.com">TVmaze</a> and Kitsu.
+      </span>
       <span className="note">ネタバレなし、約束します。</span>
     </footer>
   );

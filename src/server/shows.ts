@@ -13,3 +13,10 @@ export async function readyShow(tvmazeId: number): Promise<ReadyShow | null> {
   const [row] = await sql()<ReadyShow[]>`select ${columns()} from franchise where status = 'ready' and tvmaze_id = ${tvmazeId}`;
   return row ?? null;
 }
+
+export async function episodeTitle(tvmazeId: number, order: number): Promise<string | null> {
+  const [row] = await sql()<{ title: string }[]>`
+    select e.title from episode e join franchise f on f.id = e.franchise_id
+    where f.tvmaze_id = ${tvmazeId} and e.global_order = ${order}`;
+  return row?.title ?? null;
+}
