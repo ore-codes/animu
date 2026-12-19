@@ -10,6 +10,8 @@ import { useBookmarks } from '@/lib/bookmarks';
 import { EpisodeMap } from './EpisodeMap';
 import { BookmarkIcon, Ribbon } from './Logo';
 import { RecapDrawer } from './RecapDrawer';
+import { Synopsis } from './Synopsis';
+import { WikipediaCredit } from './WikipediaCredit';
 
 type Load =
   | { phase: 'loading' }
@@ -187,7 +189,7 @@ export function ResultView({ tvmazeId, query }: { tvmazeId: number; query: strin
                   </div>
                 )}
 
-                <p className="best-synopsis">{best.synopsis}</p>
+                <Synopsis key={best.order} text={best.synopsis} />
 
                 <div className="dashed reason">
                   <b className="note">{best.reason ? 'Why we think so' : 'Is this the one?'}</b>
@@ -232,6 +234,7 @@ export function ResultView({ tvmazeId, query }: { tvmazeId: number; query: strin
                 <div className="muted" style={{ fontSize: 13 }}>
                   Episode numbers count every season in airing order.
                 </div>
+                <WikipediaCredit tvmazeId={tvmazeId} />
               </article>
 
               <EpisodeMap tvmazeId={tvmazeId} title={title} at={best.order} atLabel="Your match" />

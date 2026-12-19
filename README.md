@@ -15,10 +15,10 @@ Popular shows are ready instantly. Any other anime series, or anime-style show s
 
 ## How it works
 
-- `ingest` reads a show's episodes once from TVmaze and Kitsu, keeps the source with more usable synopses, embeds each episode, and stores everything in Postgres with pgvector.
+- `ingest` reads a show's episodes once from TVmaze and Kitsu, keeps the source with more usable synopses, adds Wikipedia's episode plots for shows listed in `src/lib/wikipedia.ts`, embeds each episode, and stores everything in Postgres with pgvector.
 - `find` embeds the description and returns the closest episodes. With AI configured, a re-rank step orders them and adds a confidence and a quote from the synopsis. Quotes are checked against the synopsis, so the model cannot add spoilers of its own.
 - `recap` returns "previously on" for the episodes before a position, each written only from that episode's own synopsis.
-- Nothing at request time calls TVmaze or Kitsu except show search.
+- Nothing at request time calls TVmaze, Kitsu or Wikipedia except show search.
 
 Measured quality on the spike scenes is in `docs/SPIKE.md`. Without AI the right episode is in the top 3 for about three quarters of scenes.
 

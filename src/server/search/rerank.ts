@@ -33,7 +33,7 @@ const SYSTEM =
 const MAX_QUOTE = 240;
 
 /** Long synopses often put the memorable scene last, so cut only the rare extreme ones. */
-const MAX_SYNOPSIS = 2000;
+const MAX_SYNOPSIS = 3000;
 
 const comparable = (s: string) => s.normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
 

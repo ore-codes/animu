@@ -147,6 +147,8 @@ textarea.input { min-height: 100px; padding: 16px; resize: vertical; line-height
 .scene-more { margin-top: 56px; }
 .scene-more h2, .guide h2 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
 .scene-more .lede { margin-top: 12px; }
+.synopsis-more summary { padding: 8px 0; font-weight: 700; cursor: pointer; }
+.synopsis-more .best-synopsis { margin: 4px 0 0; }
 .scenes { margin-top: 40px; padding: 16px 20px; }
 .scenes summary { font-weight: 700; cursor: pointer; }
 .scenes ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 24px; margin: 12px 0 4px; padding: 0; list-style: none; }
