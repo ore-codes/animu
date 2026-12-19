@@ -80,7 +80,7 @@ export const SCENES: Scene[] = [
   { tvmazeId: 4201, slug: 'saitama-beats-boros', asks: 'does Saitama beat Boros', order: 12, answer: 'Saitama finishes the fight with Boros in the last episode of season 1.' },
   { tvmazeId: 6605, slug: 'kaori-dies', asks: 'does Kaori die', order: 22, answer: 'It is the final episode, when Kousei plays his last piece of the series and reads Kaori’s letter.' },
   { tvmazeId: 42155, slug: 'askeladd-dies', asks: 'does Askeladd die', order: 24, answer: 'Askeladd makes his last stand in front of King Sweyn, in the final episode of season 1.' },
-  { tvmazeId: 2059, slug: 'kirito-beats-kayaba', asks: 'does Kirito clear Sword Art Online', order: 14, answer: 'Kirito beats Heathcliff, and the game that trapped the players ends.' },
+  { tvmazeId: 2059, slug: 'kirito-beats-kayaba', asks: 'does Kirito beat Heathcliff', order: 14, answer: 'Kirito beats Heathcliff, and the game that trapped the players ends.' },
   { tvmazeId: 64632, slug: 'jinwoo-arise', asks: 'does Jinwoo first say “Arise”', order: 12, answer: 'Jinwoo finishes his job change quest and raises his first shadows, in the last episode of season 1.' },
   { tvmazeId: 1440, slug: 'kaneki-white-hair', asks: 'does Kaneki’s hair turn white', order: 12, answer: 'Kaneki changes after being tortured by Yamori, in the last episode of season 1.' },
 ];

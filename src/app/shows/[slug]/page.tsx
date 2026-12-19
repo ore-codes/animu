@@ -7,7 +7,7 @@ import { Footer, Header } from '@/components/Logo';
 import { SceneList } from '@/components/SceneList';
 import { pageMeta } from '@/lib/meta';
 import { scenesOf } from '@/lib/scenes';
-import { idFromSlug, showPath } from '@/lib/shows';
+import { commonTitle, englishTitle, idFromSlug, showPath } from '@/lib/shows';
 import { readyShow } from '@/server/shows';
 
 export const dynamic = 'force-dynamic';
@@ -25,8 +25,8 @@ const load = cache(async (slug: string) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const show = await load((await params).slug);
   return pageMeta({
-    title: `What ${show.title} episode was I on?`,
-    description: `Forgot where you left off in ${show.title}, or which episode something happened in? Describe the scene and Animu finds the episode, with no spoilers past it.`,
+    title: `What ${commonTitle(show)} episode was I on?`,
+    description: `Forgot where you left off in ${commonTitle(show)}, or which episode something happened in? Describe the scene and Animu finds the episode, with no spoilers past it.`,
     path: showPath(show),
   });
 }
@@ -43,15 +43,15 @@ export default async function ShowPage({ params }: Props) {
         <div className="wrap hero show-hero">
           <p className="kicker note">どこまで見た？</p>
           <h1 className="display">
-            What <span className="mark">{show.title}</span> episode was I on?
+            What <span className="mark">{commonTitle(show)}</span> episode was I on?
           </h1>
           <p className="lede">
             Describe the last scene you remember. We’ll look through {show.episodeCount} episodes{show.year ? ` of the ${show.year} series` : ''} and find the one you left off at, or the one where it happened, and we’ll never show you anything past it.
           </p>
           <Suspense fallback={<div className="panel panel-pop finder" style={{ minHeight: 360 }} />}>
-            <Finder show={{ tvmazeId: show.tvmazeId, title: show.title, year: show.year, status: 'ready', episodeCount: show.episodeCount }} />
+            <Finder show={{ tvmazeId: show.tvmazeId, title: show.title, englishTitle: englishTitle(show.tvmazeId), year: show.year, status: 'ready', episodeCount: show.episodeCount }} />
           </Suspense>
-          <EpisodeMap tvmazeId={show.tvmazeId} title={show.title} />
+          <EpisodeMap tvmazeId={show.tvmazeId} title={commonTitle(show)} />
           <SceneList show={show} scenes={scenesOf(show.tvmazeId)} />
         </div>
       </main>
