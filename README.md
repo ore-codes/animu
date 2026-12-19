@@ -11,7 +11,7 @@ Find the episode you left off at. Pick a show, describe a scene you half remembe
 - Visits are counted with Vercel Web Analytics, without cookies. What you type is never included.
 - Nothing past your match is shown: upcoming episodes and later alternatives appear as numbers only, unless you ask for more.
 
-Popular shows are ready instantly. Any other anime is read on demand and takes about a minute the first time. Every ready show has its own page, listed at `/shows` and in the sitemap. Well-known scenes have pages that answer "what episode does that happen in". They are kept in `src/lib/scenes.ts`.
+Popular shows are ready instantly. Any other anime series, or anime-style show such as Blue Eye Samurai, is read on demand and takes about a minute the first time. Films are not covered. Every ready show has its own page, listed at `/shows` and in the sitemap. Well-known scenes have pages that answer "what episode does that happen in". They are kept in `src/lib/scenes.ts`.
 
 ## How it works
 
