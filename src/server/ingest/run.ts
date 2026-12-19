@@ -3,6 +3,7 @@ import { getEmbedder } from '../embeddings';
 import * as kitsu from '../sources/kitsu';
 import * as tvmaze from '../sources/tvmaze';
 import type { ShowHit } from '../sources/types';
+import { addPlots, getPlots } from '../sources/wikipedia';
 import { chooseBest } from './merge';
 
 const STALE_MINUTES = 15;
@@ -50,7 +51,12 @@ export async function ingestFranchise(franchiseId: number): Promise<void> {
     db`update ingest_run set step = ${step}, progress = ${pct} where id = ${run.id}`;
 
   try {
-    const tv = await tvmaze.getEpisodes(f.tvmaze_id);
+    let tv = await tvmaze.getEpisodes(f.tvmaze_id);
+    try {
+      tv = addPlots(tv, await getPlots(f.tvmaze_id));
+    } catch (err) {
+      console.error(`no Wikipedia plots for ${f.title}, using TVmaze alone`, err);
+    }
 
     let kitsuEpisodes = null;
     let kitsuId: string | null = null;

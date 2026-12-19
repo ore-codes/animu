@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, type Recap } from '@/lib/api';
+import { WikipediaCredit } from './WikipediaCredit';
 
 type Props = { tvmazeId: number; title: string; upTo: number; onClose: () => void };
 
@@ -94,6 +95,8 @@ export function RecapDrawer({ tvmazeId, title, upTo, onClose }: Props) {
             ))}
           </ol>
         )}
+
+        <WikipediaCredit tvmazeId={tvmazeId} />
 
         <div className="drawer-foot">
           <button className="btn btn-primary" style={{ fontSize: 17 }} onClick={onClose}>

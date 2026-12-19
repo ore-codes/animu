@@ -5,6 +5,7 @@ import { EpisodeMap } from '@/components/EpisodeMap';
 import { Finder } from '@/components/Finder';
 import { Footer, Header } from '@/components/Logo';
 import { SceneList } from '@/components/SceneList';
+import { WikipediaCredit } from '@/components/WikipediaCredit';
 import { pageMeta } from '@/lib/meta';
 import { scenesOf } from '@/lib/scenes';
 import { commonTitle, englishTitle, idFromSlug, showPath } from '@/lib/shows';
@@ -53,6 +54,7 @@ export default async function ShowPage({ params }: Props) {
           </Suspense>
           <EpisodeMap tvmazeId={show.tvmazeId} title={commonTitle(show)} />
           <SceneList show={show} scenes={scenesOf(show.tvmazeId)} />
+          <WikipediaCredit tvmazeId={show.tvmazeId} />
         </div>
       </main>
       <Footer />
