@@ -7,7 +7,7 @@ import { Footer, Header, Ribbon } from '@/components/Logo';
 import { SceneList } from '@/components/SceneList';
 import { pageMeta } from '@/lib/meta';
 import { findScene, scenesOf } from '@/lib/scenes';
-import { idFromSlug, showPath } from '@/lib/shows';
+import { commonTitle, englishTitle, idFromSlug, showPath } from '@/lib/shows';
 import { episodeTitle, readyShow } from '@/server/shows';
 
 export const dynamic = 'force-dynamic';
@@ -28,9 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, scene: sceneSlug } = await params;
   const { show, scene, path } = await load(slug, sceneSlug);
   return pageMeta({
-    title: `What episode ${scene.asks} in ${show.title}?`,
-    description: `${show.title} episode ${scene.order}${scene.season ? ` (${scene.season.toLowerCase()})` : ''}. ${scene.answer}`,
-    shareDescription: `Find the episode of any ${show.title} scene you half remember.`,
+    title: `What episode ${scene.asks} in ${commonTitle(show)}?`,
+    description: `${commonTitle(show)} episode ${scene.order}${scene.season ? ` (${scene.season.toLowerCase()})` : ''}. ${scene.answer}`,
+    shareDescription: `Find the episode of any ${commonTitle(show)} scene you half remember.`,
     path,
   });
 }
@@ -46,13 +46,13 @@ export default async function ScenePage({ params }: Props) {
       <main>
         <div className="wrap hero show-hero">
           <h1 className="display">
-            What episode {scene.asks} in <span className="mark">{show.title}</span>?
+            What episode {scene.asks} in <span className="mark">{commonTitle(show)}</span>?
           </h1>
           <div className="panel panel-pop best answer">
             <div className="best-head">
               <Ribbon order={scene.order} small />
               <div>
-                <div className="eyebrow">{scene.season ?? show.title}</div>
+                <div className="eyebrow">{scene.season ?? commonTitle(show)}</div>
                 <h2 className="display">Episode {scene.order}</h2>
                 <div className="best-title">{title}</div>
               </div>
@@ -60,7 +60,7 @@ export default async function ScenePage({ params }: Props) {
             <p className="best-synopsis">{scene.answer}</p>
             {scene.season && <p className="small">Episode {scene.order} counts every season in one list.</p>}
           </div>
-          <EpisodeMap tvmazeId={show.tvmazeId} title={show.title} at={scene.order} atLabel="This scene" compact />
+          <EpisodeMap tvmazeId={show.tvmazeId} title={commonTitle(show)} at={scene.order} atLabel="This scene" compact />
 
           <section className="scene-more" aria-labelledby="more-title">
             <h2 id="more-title" className="display">
@@ -68,7 +68,7 @@ export default async function ScenePage({ params }: Props) {
             </h2>
             <p className="lede">Describe it and we’ll find the episode, or the one you left off at.</p>
             <Suspense fallback={<div className="panel panel-pop finder" style={{ minHeight: 360 }} />}>
-              <Finder show={{ tvmazeId: show.tvmazeId, title: show.title, year: show.year, status: 'ready', episodeCount: show.episodeCount }} />
+              <Finder show={{ tvmazeId: show.tvmazeId, title: show.title, englishTitle: englishTitle(show.tvmazeId), year: show.year, status: 'ready', episodeCount: show.episodeCount }} />
             </Suspense>
           </section>
           <SceneList show={show} scenes={scenesOf(show.tvmazeId).filter((s) => s !== scene)} />
