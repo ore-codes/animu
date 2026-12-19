@@ -7,6 +7,9 @@ import { HeroRibbon } from '@/components/HeroRibbon';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
+// Tells search engines what the site is called and that this page is its home.
+const SITE = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Animu', alternateName: ['Animu episode finder', 'animu.net'], url: 'https://www.animu.net/' };
+
 const STEPS = [
   { tone: 'var(--kinari)', no: 'その1', ink: '#8a3a12', title: 'Describe it loosely', text: 'A character, a fight, a feeling. Half a sentence is enough.' },
   { tone: 'var(--asagi-tint)', no: 'その2', ink: 'var(--asagi)', title: 'We check every season', text: 'One ordered list across all seasons, so episode numbers never reset on you.' },
@@ -16,6 +19,7 @@ const STEPS = [
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE) }} />
       <Header />
       <main>
         <div id="find" className="wrap hero">
@@ -28,7 +32,7 @@ export default function Home() {
                 <br />
                 leave off?
               </h1>
-              <p className="lede">Tell us the show and the scene you half remember. We’ll find the episode, and we’ll never show you anything past it.</p>
+              <p className="lede">Animu is a free anime episode finder. Tell us the show and the scene you half remember. We’ll find the episode, and we’ll never show you anything past it.</p>
             </div>
             <HeroRibbon />
           </div>

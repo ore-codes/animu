@@ -7,7 +7,7 @@ import { readyShows } from '@/server/shows';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Anime ready to search | Animu',
+  title: 'Browse anime by show | Animu',
   description: 'Every anime Animu can search instantly. Pick one, describe the scene you remember, and find the episode you left off at.',
   alternates: { canonical: '/shows' },
 };
