@@ -14,8 +14,8 @@ const shareDescription = 'Describe an anime scene you half remember and Animu fi
 // Shared result links use this same preview on purpose: naming the episode there could spoil it.
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.animu.net'),
-  title: 'Animu: find the episode you left off at',
-  description: 'Describe a scene you half remember and Animu names the episode, with no spoilers past it.',
+  title: 'Animu: find which anime episode you left off at',
+  description: 'Free anime episode finder. Describe a scene you half remember and Animu names the episode, with no spoilers past it.',
   openGraph: { type: 'website', siteName: 'Animu', title: shareTitle, description: shareDescription },
   twitter: { card: 'summary_large_image', title: shareTitle, description: shareDescription },
 };
