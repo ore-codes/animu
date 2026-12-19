@@ -4,12 +4,13 @@ import { cache, Suspense } from 'react';
 import { EpisodeMap } from '@/components/EpisodeMap';
 import { Finder } from '@/components/Finder';
 import { Footer, Header } from '@/components/Logo';
+import { SceneList } from '@/components/SceneList';
+import { pageMeta } from '@/lib/meta';
+import { scenesOf } from '@/lib/scenes';
 import { idFromSlug, showPath } from '@/lib/shows';
 import { readyShow } from '@/server/shows';
 
 export const dynamic = 'force-dynamic';
-
-const shareAlt = 'Animu: Where did you leave off? Describe the scene, get the episode, no spoilers.';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,16 +24,11 @@ const load = cache(async (slug: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const show = await load((await params).slug);
-  const title = `What ${show.title} episode was I on?`;
-  const description = `Describe a ${show.title} scene you half remember and Animu finds the episode, with no spoilers past it.`;
-  // A page's own openGraph replaces the site's, image included, so name the image again.
-  return {
-    title: `${title} | Animu`,
-    description,
-    alternates: { canonical: showPath(show) },
-    openGraph: { type: 'website', siteName: 'Animu', title, description, url: showPath(show), images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: shareAlt }] },
-    twitter: { card: 'summary_large_image', title, description },
-  };
+  return pageMeta({
+    title: `What ${show.title} episode was I on?`,
+    description: `Forgot where you left off in ${show.title}, or which episode something happened in? Describe the scene and Animu finds the episode, with no spoilers past it.`,
+    path: showPath(show),
+  });
 }
 
 export default async function ShowPage({ params }: Props) {
@@ -50,12 +46,13 @@ export default async function ShowPage({ params }: Props) {
             What <span className="mark">{show.title}</span> episode was I on?
           </h1>
           <p className="lede">
-            Describe the last scene you remember. We’ll look through {show.episodeCount} episodes{show.year ? ` of the ${show.year} series` : ''} and find the one you left off at, and we’ll never show you anything past it.
+            Describe the last scene you remember. We’ll look through {show.episodeCount} episodes{show.year ? ` of the ${show.year} series` : ''} and find the one you left off at, or the one where it happened, and we’ll never show you anything past it.
           </p>
           <Suspense fallback={<div className="panel panel-pop finder" style={{ minHeight: 360 }} />}>
             <Finder show={{ tvmazeId: show.tvmazeId, title: show.title, year: show.year, status: 'ready', episodeCount: show.episodeCount }} />
           </Suspense>
           <EpisodeMap tvmazeId={show.tvmazeId} title={show.title} />
+          <SceneList show={show} scenes={scenesOf(show.tvmazeId)} />
         </div>
       </main>
       <Footer />

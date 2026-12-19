@@ -140,6 +140,20 @@ textarea.input { min-height: 100px; padding: 16px; resize: vertical; line-height
 
 /* Shows */
 .show-hero h1 { font-size: clamp(36px, 6vw, 68px); line-height: 1.12; }
+.best.answer { max-width: 720px; margin-top: 32px; }
+.answer h2 { margin: 0; font-size: clamp(40px, 6vw, 60px); line-height: 1.05; }
+.answer .small { margin: 0; }
+.answer + .strip-section { margin-top: 40px; }
+.scene-more { margin-top: 56px; }
+.scene-more h2, .guide h2 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
+.scene-more .lede { margin-top: 12px; }
+.scenes { margin-top: 40px; padding: 16px 20px; }
+.scenes summary { font-weight: 700; cursor: pointer; }
+.scenes ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 24px; margin: 12px 0 4px; padding: 0; list-style: none; }
+.scenes a { display: inline-block; padding: 8px 0; }
+.guide { max-width: 680px; margin: 64px 0 32px; }
+.guide h3 { margin: 28px 0 6px; font-size: 20px; }
+.guide p { margin: 0; font-size: 17px; line-height: 1.7; color: var(--body-text); }
 .shows-page { padding-top: 64px; padding-bottom: 64px; }
 .shows-page h1 { margin: 0; font-size: clamp(40px, 7vw, 72px); line-height: 1.05; }
 .show-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
