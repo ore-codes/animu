@@ -116,7 +116,7 @@ export function Finder({ show }: { show?: ShowHit }) {
                     <span className="note">あれ？</span> Not found
                   </span>
                   <span>
-                    We don’t have a show called “{text.trim()}”. Check the spelling, or try the original Japanese title.
+                    We couldn’t find an anime called “{text.trim()}”. Check the spelling, or try its original title. Animu covers anime series and anime-style shows, but not films.
                   </span>
                 </div>
               )}
