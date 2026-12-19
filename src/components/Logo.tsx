@@ -8,12 +8,25 @@ export function BookmarkIcon({ size = 22, fill = 'var(--kaki)' }: { size?: numbe
   );
 }
 
+/** Two bookmarks that are a pause sign and the eyes of a laughing face. `app/icon.svg` is a simpler drawing for tiny sizes. */
+function LogoMark() {
+  return (
+    <svg width={38} height={38} viewBox="0 0 96 96" aria-hidden="true">
+      <rect width="96" height="96" rx="18" fill="var(--yamabuki)" />
+      <path d="M22 14h18a2 2 0 0 1 2 2v47L31 53 20 63V16a2 2 0 0 1 2-2zM56 14h18a2 2 0 0 1 2 2v47L65 53 54 63V16a2 2 0 0 1 2-2z" fill="var(--sumi)" />
+      <circle cx="35" cy="25" r="4.8" fill="var(--page)" />
+      <circle cx="69" cy="25" r="4.8" fill="var(--page)" />
+      <path d="M38.5 67h19q0 15-9.5 15t-9.5-15z" fill="var(--kaki)" stroke="var(--sumi)" strokeWidth="4" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** With `action`, the right side is a single button (for example "Cancel") instead of the page links. */
 export function Header({ action }: { action?: string }) {
   return (
     <header className="site-header">
       <Link href="/" className="logo">
-        <BookmarkIcon />
+        <LogoMark />
         Animu
       </Link>
       {action ? (
